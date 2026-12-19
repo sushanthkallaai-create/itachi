@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITACHI | Crow Transformation – Stage 1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SHINOBI VISUAL SYSTEM · STAGE 01</p>
+        <h1>ITACHI <span>／</span> CROW TRANSFORMATION</h1>
+        <p class="subtitle">Cloud-powered hand tracking · Webcam diagnostics</p>
+      </div>
+      <div class="stage-chip"><i></i> STAGE 1</div>
+    </header>
+
+    <section class="layout">
+      <div class="video-panel">
+        <div class="panel-heading">
+          <span>LIVE CAMERA FEED</span>
+          <span id="connection" class="state">OFFLINE</span>
+        </div>
+        <div class="viewport">
+          <video id="camera" autoplay playsinline muted></video>
+          <img id="processed" alt="Processed webcam frame">
+          <div id="placeholder" class="placeholder">
+            <div class="camera-icon">◉</div>
+            <h2>Camera awaiting activation</h2>
+            <p>Allow camera access to begin hand tracking.</p>
+          </div>
+          <div class="scanline"></div>
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+        </div>
+        <div class="controls">
+          <button id="startBtn" class="primary">START CAMERA</button>
+          <button id="stopBtn" class="secondary" disabled>STOP</button>
+          <span class="hint">Use Chrome or Edge · Allow camera permission</span>
+        </div>
+        <p id="message" class="message" role="status">Connect to the Codespaces forwarded port, then start the camera.</p>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-heading">TRACKING TELEMETRY</div>
+        <div class="metric">
+          <span class="metric-label">HAND STATUS</span>
+          <strong id="handStatus">WAITING</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">HANDEDNESS</span>
+          <strong id="handedness">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">WRIST X / Y</span>
+          <strong id="coordinates">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">ROUND-TRIP FPS</span>
+          <strong id="fps">—</strong>
+        </div>
+        <div class="note">
+          <span class="note-mark">!</span>
+          <p>Frames are sent to your Codespaces server for processing. Keep this browser tab open while tracking.</p>
+        </div>
+        <div class="next-stage">
+          <span class="metric-label">NEXT MODULE</span>
+          <strong>02 · GESTURE RECOGNITION</strong>
+          <p>Open palm · Fist · Two fingers</p>
+        </div>
+      </aside>
+    </section>
+    <footer>ITACHI PROJECT · STAGE 1 · COMPUTER VISION PROTOTYPE</footer>
+  </main>
+  <script src="{{ url_for('static', filename='camera.js') }}"></script>
+</body>
+</html>
